@@ -216,12 +216,79 @@ see test_session.py:<br>
 The sessionmaker function returns an object for building the particular session you want.<br>
 Let’s now look at the arguments being passed to sessionmaker:
 
-  bind=engine: this binds the session to the engine, the session will automatically create the connections it needs.<br>
-  autoflush=True: if you commit your changes to the database before they have been flushed, this option tells SQLAlchemy to flush them before the commit is gone.<br>
-  autocommit=False: this tells SQLAlchemy to wrap all changes between commits in a transaction. If autocommit=True is specified, SQLAlchemy automatically commits any changes after each flush; this is undesired in most cases.<br>
-  expire_on_commit=True: this means that all instances attached to the session will be fully expired after each commit so that all attribute/object access subsequent to a completed transaction will load from the most recent database state.<br><br>
+  -bind=engine: this binds the session to the engine, the session will automatically create the connections it needs.<br>
+  -autoflush=True: if you commit your changes to the database before they have been flushed, this option tells SQLAlchemy to flush them before the commit is gone.<br>
+  -autocommit=False: this tells SQLAlchemy to wrap all changes between commits in a transaction. If autocommit=True is specified, SQLAlchemy automatically commits any changes after each flush; this is undesired in most cases.<br>
+  -expire_on_commit=True: this means that all instances attached to the session will be fully expired after each commit so that all attribute/object access subsequent to a completed transaction will load from the most recent database state.<br><br>
 
 The scoped_session() object ensures that a different session is used for each thread so that every request can have its own access to the database.<br>
+
+**Use the Session**<br>
+see use_session file<br>
+
+    - open the console on the same path of all files and wite this commands
+
+    ********** Insert **********
+
+    >>> from test_session import session
+
+
+    >>> import model
+
+    >>> project = model.Project()
+    >>> project.title = u'project 3'
+    >>> project.description = u'project 3 description'
+    >>> see
+
+    >>> session.add(test_page)
+    >>> print project.id
+
+    >>> session.flush()
+    >>> print project.id
+
+    >>> session.commit()
+
+    *************** delete ************************
+    >>> session.delete(project)
+    >>> session.flush()
+
+    you can rollback this:
+
+    >>> session.rollback()
+
+    ************* Query ****************************
+
+    Queries are performed with query objects that are created from the session. The simplest way to create and use a query object is like this:
+
+    >>> project_q = session.query(model.Project)
+    >>> for project in project_q:
+    ...     print project.title
+
+
+    >>> project_q.all()
+
+    >>> project = project_q.first()
+    >>> project.title
+
+    >>> project_q[0:2]
+
+    >>> project_q.get(1)
+
+    *********** Working with relationships *****************
+
+    >>> task = model.Task()
+    >>> task.title= u'task 1'
+    >>> task.description = u'task 1 description'
+    >>> project.tasks.append(task)
+    >>> session.commit()
+
+
+    >>> employee = model.Employee()
+    >>> employee.name= u'samir'
+    >>> employee.job_title= u'developer'
+    >>> task.employees.append(employee)
+    >>> session.commit()
+
 
 
 

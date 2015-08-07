@@ -1,4 +1,5 @@
 Welcome to the SQLAlchemy tutrial example wiki!
+# SQLAlchemy-Example
 
 **Engine API**<br>
 -create connections to the database<br>
@@ -239,9 +240,8 @@ see use_session file:<br>
     >>> project = model.Project()
     >>> project.title = u'project 3'
     >>> project.description = u'project 3 description'
-    >>> see
-
-    >>> session.add(test_page)
+    
+    >>> session.add(project)
     >>> print project.id
 
     >>> session.flush()
@@ -259,9 +259,9 @@ see use_session file:<br>
 
     ************* Query ****************************
 
-    Queries are performed with query objects that
- are created from the session.
-The simplest way to create and use a query object is like this:
+    Queries are performed with query objects that<br>
+    are created from the session.<br>
+    The simplest way to create and use a query object is like this:<br>
 
     >>> project_q = session.query(model.Project)
     >>> for project in project_q:
@@ -291,8 +291,6 @@ The simplest way to create and use a query object is like this:
     >>> employee.job_title= u'developer'
     >>> task.employees.append(employee)
     >>> session.commit()
-
-
 
 
 

@@ -224,7 +224,7 @@ Let’s now look at the arguments being passed to sessionmaker:
 The scoped_session() object ensures that a different session is used for each thread so that every request can have its own access to the database.<br>
 
 **Use the Session**<br>
-see use_session file<br>
+see use_session file:<br>
 
     - open the console on the same path of all files and wite this commands
 

@@ -66,8 +66,8 @@ see test_metadata.py:
 
     metadata.create_all(checkfirst=True)
 
-**Selecting**
-see sqlexpression_selecting.py:
+**Selecting**<br>
+see sqlexpression_selecting.py:<br>
     from test_metadata_and_types import engine, project_table
     from sqlalchemy.sql import select
     from sqlalchemy.sql import and_, or_, not_

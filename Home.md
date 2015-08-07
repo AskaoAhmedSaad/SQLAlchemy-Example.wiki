@@ -44,7 +44,8 @@ see test_engine.py:-
 The metadata object holds all the information about the tables, columns, types, foreign keys, indexes, and sequences that make up the database structure.<br>
 
 The metadata object can be used to create the tables in the database. For this bind the metadata to an engine, and call its create_all method.<br>
-see test_metadata.py:
+see test_metadata.py:<br>
+
     from sqlalchemy import schema, types
 
     metadata = schema.MetaData()

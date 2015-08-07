@@ -132,8 +132,8 @@ see sqlexpression_deleting.py:<br>
 
 ### Object-Relational API<br>
 The API allows to work directly with Python objects without needing to think too much about the SQL that would normally be required to work with them.<br>
-let’s describe the database schema you are going to rely on in this section.<br>
-Create a model.py file with this content:<br>
+
+see model.py :<br>
 
     from sqlalchemy import orm
     import datetime

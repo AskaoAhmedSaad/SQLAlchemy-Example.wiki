@@ -90,5 +90,36 @@ see sqlexpression_selecting.py:<br>
 
     connection.close()
 
+**Updating**<br>
+see sqlexpression_updating.py:<br>
+
+    from test_metadata_and_types import engine, project_table
+    from sqlalchemy import update
+
+    # get connection pool of connections
+    connection = engine.connect()
+
+    u = update(project_table, project_table.c.title==u'project 1')
+    connection.execute(u, title=u"project_1")
+
+    connection.close()
+
+**Deleting**<br>
+see sqlexpression_deleting.py:<br>
+
+    from test_metadata_and_types import engine, project_table
+    from sqlalchemy import delete
+
+    # get connection pool of connections
+    connection = engine.connect()
+
+    d = delete(project_table, project_table.c.id==1)
+    connection.execute(d)
+
+    connection.close()
+
+
+
+
 
 
